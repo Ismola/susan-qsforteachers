@@ -6,25 +6,38 @@ import HomeSection from './HomeSection.astro';
   <Fragment slot="mobile"><button class="testimonial-arrow previous" type="button" aria-label="Previous testimonial"><svg viewBox="0 0 39 11" aria-hidden="true"><path d="m33.5 0-.7.7L37.1 5H0v1h37.1l-4.3 4.3.7.7L39 5.5z" /></svg></button><button class="testimonial-arrow next" type="button" aria-label="Next testimonial"><svg viewBox="0 0 39 11" aria-hidden="true"><path d="m33.5 0-.7.7L37.1 5H0v1h37.1l-4.3 4.3.7.7L39 5.5z" /></svg></button><div class="testimonial-dots" role="group" aria-label="Choose a testimonial">{['Chris','Feriel','Valerie'].map((name,i)=><button type="button" data-slide={i} aria-label={`Testimonial from ${name}`} aria-pressed={i===0}></button>)}</div></Fragment>
 </HomeSection>
 <script>
-  const slides = [
-    { quote: "Susan is very proactive, detailed orientated and hard working. I'd happily recommend her work.", author: 'Chris.W, Spain', role: 'Co-Director and Business English Trainer' },
-    { quote: 'Susan really listens and brings thoughtful solutions. Her calm, proactive support has been invaluable. From admin and invoicing to fully organizing my content and building a simple system, all my ideas now live in one place.', author: 'Feriel.T, France', role: 'Neurolanguage Coach' },
-    { quote: "From the beginning of working with Susan I realised that I had someone working with me that would not only support me administratively but also bring in her knowledge and experience from the education industry. I am so impressed by her enthusiasm, empathy and most of all her drive to bring ideas to life.", author: "Valerie G, Germany", role: "Neurolanguage Coach" },
-  ];
+  import layouts from '../data/testimonials.json';
   document.querySelectorAll<HTMLElement>('.testimonial-dots').forEach((dots) => {
     const canvas = dots.closest<HTMLElement>('.home-canvas')!;
     const quote = canvas.querySelector<HTMLElement>('[data-reference="comp-mizrz895"]')!;
     const author = canvas.querySelector<HTMLElement>('[data-reference="comp-mizrz8961"]')!;
     quote.setAttribute('aria-live', 'polite');
+    const mobile = canvas.parentElement!.classList.contains('mobile');
+    const slides = mobile ? layouts.mobile : layouts.desktop;
+    const unit = mobile ? 'rem' : 'px';
     let current = 0;
     const show = (index: number) => {
       current = (index + slides.length) % slides.length;
       const slide = slides[current];
-      quote.querySelector('p')!.textContent = slide.quote;
+      const position = (element: HTMLElement, rect: { x: number; y: number; w: number; h: number }) => {
+        element.style.left = rect.x + unit;
+        element.style.top = rect.y + unit;
+        element.style.width = rect.w + unit;
+        element.style.height = rect.h + unit;
+      };
+      quote.classList.add('testimonial-copy');
+      quote.replaceChildren(...slide.paragraphs.map(text => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        return paragraph;
+      }));
       const credit = author.querySelector('h6')!;
       credit.replaceChildren(document.createTextNode(slide.author), document.createElement('br'), document.createTextNode(slide.role));
+      position(quote, slide.quote);
+      position(author, slide.credit);
+      position(canvas.querySelector<HTMLElement>('[data-reference="comp-mizs2m5s"]')!, slide.box);
+      position(canvas.querySelector<HTMLElement>('[data-reference="comp-mizrz88z"]')!, slide.icon);
       dots.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(current === i)));
-      canvas.classList.toggle('long-testimonial', current !== 0);
     };
     dots.querySelectorAll('button').forEach((button, index) => button.addEventListener('click', () => show(index)));
     canvas.querySelector('.previous')?.addEventListener('click', () => show(current - 1));

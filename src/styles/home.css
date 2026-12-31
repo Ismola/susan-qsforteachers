@@ -121,3 +121,8 @@
   .homepage .call-button { font-size: 13rem; letter-spacing: 1.3rem; }
   .home-contact .contact-inner { padding-bottom: 93.015625rem; }
 }
+.home-image[data-reference="comp-miyrxjb0"], .home-image[data-reference="comp-mizrngqb"] { border-radius: 0 !important; }
+.home-image[data-reference="comp-miyrxjb0"] img, .home-image[data-reference="comp-mizrngqb"] img { mask-image: url('/assets/portrait-arch.svg'); mask-size: 100% 100%; mask-repeat: no-repeat; }
+.home-vector[data-reference="comp-mizrz88z"] { opacity: .7; }
+.testimonial-copy p { margin: 0; font-family: var(--body-font); font-size: 20px; font-weight: 500; line-height: 32px; text-align: center; }
+@media (max-width:767px) { .testimonial-copy p { font-size: 15rem; line-height: 24rem; } }

@@ -1,0 +1,194 @@
+{
+  "desktop": [
+    {
+      "paragraphs": [
+        "Susan is very proactive, detailed orientated and hard working. I'd happily recommend her work."
+      ],
+      "author": "Chris.W, Spain",
+      "role": "Co-Director and Business English Trainer",
+      "quote": {
+        "x": 193,
+        "y": 210,
+        "w": 594,
+        "h": 64
+      },
+      "credit": {
+        "x": 215,
+        "y": 308,
+        "w": 549,
+        "h": 57.59375
+      },
+      "box": {
+        "x": 31,
+        "y": 82,
+        "w": 918,
+        "h": 343.59375
+      },
+      "icon": {
+        "x": 471,
+        "y": 142,
+        "w": 37,
+        "h": 30
+      }
+    },
+    {
+      "paragraphs": [
+        "​Susan really listens and brings thoughtful solutions. Her calm, proactive support has been invaluable. From admin and invoicing to fully organizing my content",
+        "and building a simple system, all my ideas now live in one place."
+      ],
+      "author": "Feriel.T, France",
+      "role": "Neurolanguage Coach",
+      "quote": {
+        "x": 90,
+        "y": 208,
+        "w": 800,
+        "h": 96
+      },
+      "credit": {
+        "x": 215,
+        "y": 340,
+        "w": 549,
+        "h": 57.59375
+      },
+      "box": {
+        "x": 31,
+        "y": 82,
+        "w": 918,
+        "h": 375.59375
+      },
+      "icon": {
+        "x": 471,
+        "y": 142,
+        "w": 37,
+        "h": 30
+      }
+    },
+    {
+      "paragraphs": [
+        "From the beginning of working with Susan I realised that I had someone working with me that would not only support me administratively but also bring in her knowledge and experience from the education industry. I am so impressed by her enthusiasm, empathy and most of all her drive to bring ideas to life."
+      ],
+      "author": "Valerie G, Germany",
+      "role": "Neurolanguage Coach",
+      "quote": {
+        "x": 90,
+        "y": 208,
+        "w": 800,
+        "h": 128
+      },
+      "credit": {
+        "x": 215,
+        "y": 372,
+        "w": 549,
+        "h": 57.59375
+      },
+      "box": {
+        "x": 31,
+        "y": 82,
+        "w": 918,
+        "h": 407.59375
+      },
+      "icon": {
+        "x": 471,
+        "y": 142,
+        "w": 37,
+        "h": 30
+      }
+    }
+  ],
+  "mobile": [
+    {
+      "paragraphs": [
+        "Susan is very proactive, detailed orientated and hard working. I'd happily recommend her work."
+      ],
+      "author": "Chris.W, Spain",
+      "role": "Co-Director and Business English Trainer",
+      "quote": {
+        "x": 59,
+        "y": 166,
+        "w": 202,
+        "h": 96
+      },
+      "credit": {
+        "x": 59,
+        "y": 282,
+        "w": 202,
+        "h": 72
+      },
+      "box": {
+        "x": 20,
+        "y": 20,
+        "w": 280,
+        "h": 420
+      },
+      "icon": {
+        "x": 140,
+        "y": 106,
+        "w": 40,
+        "h": 32
+      }
+    },
+    {
+      "paragraphs": [
+        "​Susan really listens and brings thoughtful solutions. Her calm, proactive support has been invaluable. From admin and invoicing to fully organizing my content",
+        "and building a simple system, all my ideas now live in one place."
+      ],
+      "author": "Feriel.T, France",
+      "role": "Neurolanguage Coach",
+      "quote": {
+        "x": 52,
+        "y": 127,
+        "w": 215,
+        "h": 216
+      },
+      "credit": {
+        "x": 52,
+        "y": 355,
+        "w": 215,
+        "h": 48
+      },
+      "box": {
+        "x": 20,
+        "y": 20,
+        "w": 280,
+        "h": 431
+      },
+      "icon": {
+        "x": 139,
+        "y": 67,
+        "w": 40,
+        "h": 32
+      }
+    },
+    {
+      "paragraphs": [
+        "From the beginning of working with Susan I realised that I had someone working with me that would not only support me administratively but also bring in her knowledge and experience from the education industry. I am so impressed by her enthusiasm, empathy and most of all her drive to bring ideas to life."
+      ],
+      "author": "Valerie G, Germany",
+      "role": "Neurolanguage Coach",
+      "quote": {
+        "x": 52,
+        "y": 111,
+        "w": 215,
+        "h": 288
+      },
+      "credit": {
+        "x": 52,
+        "y": 411,
+        "w": 215,
+        "h": 48
+      },
+      "box": {
+        "x": 20,
+        "y": 20,
+        "w": 280,
+        "h": 503
+      },
+      "icon": {
+        "x": 139,
+        "y": 51,
+        "w": 40,
+        "h": 32
+      }
+    }
+  ]
+}
