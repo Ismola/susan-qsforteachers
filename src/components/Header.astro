@@ -20,8 +20,8 @@ const links = ['ABOUT', 'SERVICES', 'PRICES', 'TESTIMONIALS', 'FAQ', 'CONTACT'];
   <details class="language-picker">
     <summary><img class="flag" src="/assets/flag-gb.png" alt="" width="22" height="22" /><span>EN</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></summary>
     <ul>
-      <li><a href="/freebie/" aria-current="page"><span aria-hidden="true">🇬🇧</span> EN</a></li>
-      <li><a href="https://www.qsforteachers.com/es/freebie"><span aria-hidden="true">🇪🇸</span> ES</a></li>
+      <li><a href={activePage === 'home' ? '/' : '/freebie/'} aria-current="page"><span aria-hidden="true">🇬🇧</span> EN</a></li>
+      <li><a href={activePage === 'home' ? 'https://www.qsforteachers.com/es' : 'https://www.qsforteachers.com/es/freebie'}><span aria-hidden="true">🇪🇸</span> ES</a></li>
     </ul>
   </details>
 
@@ -40,8 +40,8 @@ const links = ['ABOUT', 'SERVICES', 'PRICES', 'TESTIMONIALS', 'FAQ', 'CONTACT'];
   <details class="language-picker">
     <summary><img class="flag" src="/assets/flag-gb.png" alt="" width="22" height="22" /><span>EN</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></summary>
     <ul>
-      <li><a href="/freebie/" aria-current="page"><span aria-hidden="true">🇬🇧</span> EN</a></li>
-      <li><a href="https://www.qsforteachers.com/es/freebie"><span aria-hidden="true">🇪🇸</span> ES</a></li>
+      <li><a href={activePage === 'home' ? '/' : '/freebie/'} aria-current="page"><span aria-hidden="true">🇬🇧</span> EN</a></li>
+      <li><a href={activePage === 'home' ? 'https://www.qsforteachers.com/es' : 'https://www.qsforteachers.com/es/freebie'}><span aria-hidden="true">🇪🇸</span> ES</a></li>
     </ul>
   </details>
   <nav aria-label="Mobile navigation">
