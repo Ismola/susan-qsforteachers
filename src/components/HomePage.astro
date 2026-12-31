@@ -27,9 +27,15 @@ import '../styles/home.css';
       <HomeSection index={10} label="Book a coffee chat" />
     </main>
     <Footer />
+    <button class="back-to-top" type="button" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="m10 24 10-10 10 10" /></svg></button>
     <CookieBanner />
   </div>
   <script>
+    const topButton = document.querySelector<HTMLButtonElement>('.back-to-top');
+    const updateTop = () => topButton?.classList.toggle('visible', window.scrollY > 200);
+    window.addEventListener('scroll', updateTop, { passive: true });
+    topButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    updateTop();
     const backgrounds = [...document.querySelectorAll<HTMLElement>('.home-background')];
     const updateBackgrounds = () => {
       backgrounds.forEach(background => {

@@ -126,3 +126,15 @@
 .home-vector[data-reference="comp-mizrz88z"] { opacity: .7; }
 .testimonial-copy p { margin: 0; font-family: var(--body-font); font-size: 20px; font-weight: 500; line-height: 32px; text-align: center; }
 @media (max-width:767px) { .testimonial-copy p { font-size: 15rem; line-height: 24rem; } }
+/* Keep the FAQ rules between questions at the reference's exact offsets. */
+.faq-item { position: relative; border: 0; }
+.faq-item::after { position: absolute; right: 0; bottom: -13px; left: 0; height: 1px; background: #f28c59; content: ''; }
+.faq-item summary { min-height: 83px; }
+.faq-item summary svg { margin-top: 3.40625px; }
+@media (max-width:767px) {
+  .faq-item::after { bottom: -7rem; height: 1rem; }
+  .faq-item summary { min-height: 66rem; padding-bottom: 20rem; }
+  .faq-item:nth-child(4) summary { padding-top: 21.796875rem; padding-bottom: 21.796875rem; }
+  .faq-item summary svg { margin-top: 0; }
+  .homepage .back-to-top.visible { color: #000; border-color: #000; background: #fffe; }
+}
