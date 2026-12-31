@@ -138,3 +138,7 @@
   .faq-item summary svg { margin-top: 0; }
   .homepage .back-to-top.visible { color: #000; border-color: #000; background: #fffe; }
 }
+@media (max-width:767px) {
+  .faq-item:nth-child(4) summary { padding-top: 21rem; padding-bottom: 21rem; }
+  .faq-item:nth-child(4) h3 { margin-top: .796875rem; }
+}
