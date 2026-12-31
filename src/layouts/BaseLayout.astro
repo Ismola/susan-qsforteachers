@@ -1,0 +1,42 @@
+---
+import '../styles/fonts.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  landing?: boolean;
+}
+
+const {
+  title = 'FREEBIE | Quality Support For Teachers',
+  description = 'Which kind of teacherpreneur are you? A free quiz for solo language teachers.',
+  landing = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class:list={{ 'landing-document': landing }}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {landing && <script is:inline>
+      if (matchMedia('(max-width: 767px)').matches && /Android.*Mobile|iPhone|iPod/i.test(navigator.userAgent)) {
+        document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=320, user-scalable=yes');
+      }
+    </script>}
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fff7ef" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    {landing ? <>
+      <link rel="preload" href="/assets/fonts/wix-madefor-display-v2-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+      <link rel="preload" href="/assets/fonts/playfair-display-v2-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    </> : <>
+      <link rel="preload" href="/assets/fonts/dm-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+      <link rel="preload" href="/assets/fonts/lora-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    </>}
+    <title>{title}</title>
+  </head>
+  <body class:list={{ 'landing-page': landing }}>
+    <slot />
+  </body>
+</html>

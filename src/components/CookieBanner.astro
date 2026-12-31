@@ -1,0 +1,24 @@
+<aside class="cookie-banner" aria-label="Cookie preferences" hidden>
+  <p class="cookie-title">We respect your privacy</p>
+  <p class="cookie-description">This website uses cookies to ensure you get the best experience on our website.</p>
+  <a class="cookie-policy" href="https://www.qsforteachers.com/cookie-policy">Cookie Policy</a>
+  <div class="cookie-actions">
+    <button type="button" data-cookie-choice="declined">Decline</button>
+    <button type="button" data-cookie-choice="accepted">Got it!</button>
+  </div>
+  <p class="cookie-credit">Powered by <a href="https://consentik.com/wix/" target="_blank" rel="noopener noreferrer">Consentik</a></p>
+</aside>
+
+<script>
+  const banner = document.querySelector<HTMLElement>('.cookie-banner');
+  const storageKey = 'qsforteachers-cookie-choice';
+  let choice: string | null = null;
+  try { choice = localStorage.getItem(storageKey); } catch { /* Storage is optional. */ }
+  if (!choice && banner) banner.hidden = false;
+  banner?.querySelectorAll<HTMLButtonElement>('[data-cookie-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+      try { localStorage.setItem(storageKey, button.dataset.cookieChoice ?? 'declined'); } catch { /* Dismiss even without storage. */ }
+      banner.hidden = true;
+    });
+  });
+</script>

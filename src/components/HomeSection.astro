@@ -1,0 +1,27 @@
+---
+import data from '../data/homepage.json';
+interface Props { index: number; id?: string; label?: string; }
+const { index, id, label } = Astro.props;
+const variants = ['desktop', 'mobile'] as const;
+---
+<section id={id} class="home-section" aria-label={label}>
+  {variants.map((variant) => {
+    const section = data[variant].sections[index];
+    const unit = variant === 'mobile' ? 'rem' : 'px';
+    return <div class:list={['home-composition', variant]} style={`height:${section.height}${unit};background:${section.bg}`}>
+      {section.background && <div class="home-background" style={`background-image:url('${section.background.src}');opacity:${section.background.opacity}`} aria-hidden="true"></div>}
+      <div class="home-canvas shell" style={`height:${section.height}${unit}`}>
+        {section.elements.map((e) => {
+          const layout = `left:${e.x}${unit};top:${e.y}${unit};width:${e.w}${unit};height:${e.h}${unit};`;
+          return e.type === 'text' ? <div class="home-element home-text" data-reference={e.key} style={layout + e.style} set:html={e.html} />
+            : e.type === 'image' ? <div class="home-element home-image" data-reference={e.key} style={layout + e.style}><img src={e.src} alt={e.alt} width={Math.round(e.w)} height={Math.round(e.h)} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} style={e.imageStyle} /></div>
+            : e.type === 'svg' ? <div class="home-element home-vector" data-reference={e.key} style={layout} aria-hidden="true" set:html={e.html} />
+            : e.type === 'link' ? <a class="home-element home-button" data-reference={e.key} href={e.href} target={e.href?.startsWith('https:') ? '_blank' : undefined} rel={e.href?.startsWith('https:') ? 'noopener noreferrer' : undefined} style={layout + e.style}><span style={e.labelStyle}>{e.text}</span></a>
+            : e.type === 'label' ? <div class="home-element home-label" style={layout + e.style}><span style={e.labelStyle}>{e.text}</span></div>
+            : <div class:list={['home-element', `home-${e.type}`]} data-reference={e.key} style={layout + e.style} aria-hidden="true" />;
+        })}
+        <slot name={variant} />
+      </div>
+    </div>;
+  })}
+</section>

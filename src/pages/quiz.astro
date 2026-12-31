@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/quiz.css';
+---
+
+<BaseLayout title="Which Kind of Teacherpreneur Are You?">
+
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-meta">
+      <span id="progressLabel">Question 1 of 11</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <main class="card-wrap">
+
+    <div class="screen active" id="screen-intro">
+      <div class="card">
+        <p class="intro-eyebrow">Free Quiz</p>
+        <h1 class="intro-title">Which Kind of <em style="color:var(--terracotta);font-style:italic;">Teacherpreneur</em> Are You?</h1>
+        <p class="intro-body">You're good at teaching. But running the business around it? That's a different story. This quiz will show you exactly where your admin load is coming from, and what to do about it.</p>
+        <div class="intro-stats">
+          <div class="stat"><span>&#9201;</span> 2 minutes</div>
+          <div class="stat"><span>&#128203;</span> 11 questions</div>
+          <div class="stat"><span>&#127919;</span> 3 result types</div>
+        </div>
+        <button class="btn-primary" id="startBtn" style="width:100%;text-align:center;">Find out your type &#8594;</button>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-quiz">
+      <div class="card">
+        <p class="q-number" id="qNumber">Question 1 of 11</p>
+        <p class="q-text" id="qText" tabindex="-1"></p>
+        <div class="options" id="optionsContainer" role="group" aria-labelledby="qText"></div>
+        <div class="next-wrap">
+          <button class="btn-ghost" id="backBtn" style="display:none;">&#8592; Back</button>
+          <button class="btn-primary" id="nextBtn" disabled>Next &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-result">
+      <div class="card">
+        <div class="result-badge" id="resultBadge">&#10022; Your result</div>
+        <h2 class="result-title" id="resultTitle" tabindex="-1"></h2>
+        <p class="result-subtitle" id="resultSubtitle"></p>
+
+        <div class="result-divider"></div>
+
+        <div id="resultTeaser"></div>
+
+        <div class="result-divider"></div>
+
+        <p class="result-curiosity" id="resultCuriosity"></p>
+
+        <div class="result-form-box">
+          <p class="result-form-label">Enter your name and email and I'll send you your full breakdown and a practical guide tailored to your type.</p>
+
+          
+          
+
+          <div id="mlb2-39709855" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-39709855">
+            <div class="ml-form-align-left">
+              <div class="ml-form-embedWrapper embedForm">
+                <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+                  <div class="ml-form-embedContent">
+                    <h4></h4>
+                  </div>
+                  <form id="guide-form" class="ml-block-form">
+                    <div class="ml-form-formContent">
+                      <div class="ml-form-fieldRow">
+                        <div class="ml-field-group ml-field-name ml-validate-required">
+                          <label for="first-name">First Name</label>
+                          <input id="first-name" required aria-label="name" aria-required="true" type="text" class="form-control" data-inputmask="" name="fields[name]" placeholder="Your first name" autocomplete="given-name">
+                        </div>
+                      </div>
+                      <div class="ml-form-fieldRow ml-last-item">
+                        <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                          <label for="email">Email</label>
+                          <input id="email" required aria-label="email" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="Your email address" autocomplete="email">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ml-form-embedPermissions">
+                      <div class="ml-form-embedPermissionsContent privacy-policy">
+                        <p>You can unsubscribe anytime. For more details, review my Privacy Policy.</p>
+                      </div>
+                    </div>
+                    <div class="ml-form-embedSubmit">
+                      <button type="submit" class="primary">Send me my guide &#8594;</button>
+                      <button disabled="disabled" style="display:none;" type="button" class="loading">
+                        <div class="ml-form-embedSubmitLoad"></div>
+                        <span class="sr-only">Loading...</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+                <div class="ml-form-successBody row-success" style="display:none" role="status" tabindex="-1">
+                  <div class="ml-form-successContent">
+                    <h4>Thank you!</h4>
+                    <p>Your form has been completed.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          
+          
+
+        </div>
+
+        <div style="margin-top:0.75rem;text-align:center;">
+          <button class="btn-outline" id="retakeBtn">Retake the quiz</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  
+
+
+<script is:inline src="/scripts/quiz.js" defer></script>
+</BaseLayout>

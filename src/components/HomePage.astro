@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import HomeSection from './HomeSection.astro';
+import HomeFaq from './HomeFaq.astro';
+import HomeTestimonials from './HomeTestimonials.astro';
+import ContactSection from './ContactSection.astro';
+import CookieBanner from './CookieBanner.astro';
+import '../styles/freebie.css';
+import '../styles/home.css';
+---
+<BaseLayout landing title="Quality Support For Teachers | Admin Support for Language Teachers" description="Admin support for independent language teachers, trainers, coaches and academy owners. You teach, I handle the rest.">
+  <div class="homepage">
+    <Header activePage="home" />
+    <main id="main-content">
+      <HomeSection index={0} label="You teach, I handle the rest" />
+      <HomeSection index={1} label="Support for your teaching business" />
+      <HomeSection index={2} label="What this really means for you" />
+      <HomeSection index={3} id="services" label="How I can help you" />
+      <HomeSection index={4} id="prices" label="Prices and typical results" />
+      <HomeSection index={5} id="about" label="About Susan" />
+      <HomeSection index={6} id="testimonials" label="What my clients say" />
+      <HomeTestimonials />
+      <HomeFaq />
+      <ContactSection home />
+      <HomeSection index={10} label="Book a coffee chat" />
+    </main>
+    <Footer />
+    <CookieBanner />
+  </div>
+  <script>
+    const backgrounds = [...document.querySelectorAll<HTMLElement>('.home-background')];
+    const updateBackgrounds = () => {
+      backgrounds.forEach(background => {
+        if (!background.offsetParent) return;
+        const bounds = background.parentElement!.getBoundingClientRect();
+        if (bounds.bottom >= 0 && bounds.top <= innerHeight) {
+          background.style.setProperty('--parallax-offset', `${-.8 * bounds.top}px`);
+        }
+      });
+    };
+    window.addEventListener('scroll', updateBackgrounds, { passive: true });
+    window.addEventListener('resize', updateBackgrounds);
+    updateBackgrounds();
+    const motion = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('motion-active');
+    }));
+    document.querySelectorAll('[data-reference="comp-miyt2l1o"], [data-reference="comp-mkaxw4ui5"], [data-reference="comp-mkaxw4uu2"]').forEach(element => motion.observe(element));
+
+  </script>
+</BaseLayout>

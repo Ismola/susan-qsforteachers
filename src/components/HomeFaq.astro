@@ -1,0 +1,16 @@
+---
+import data from '../data/homepage.json';
+---
+<section id="faq" class="home-faq" aria-labelledby="faq-title">
+  <div class="shell">
+    <h2 id="faq-title">FAQ</h2>
+    <div class="home-underline" aria-hidden="true"></div>
+    <div class="faq-list">
+      {data.desktop.faq.map((item, index) => <details class="faq-item" open={index === 0}>
+        <summary><h3>{item.question}</h3><svg class="faq-eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4681 14.7754C10.697 14.745 9.97988 14.6106 9.3152 14.3988L7.4011 17.7141L6.53508 17.2141L8.37179 14.0328C7.52741 13.645 6.7811 13.1349 6.12908 12.5713L3.28927 14.9542L2.64648 14.1881L5.39749 11.8798C4.20118 10.6476 3.40258 9.30342 2.96809 8.458L3.85709 8C4.75109 9.739 7.31409 13.782 11.8041 13.782C16.2941 13.782 18.8571 9.739 19.7511 8L20.6411 8.458C20.2275 9.26183 19.4852 10.5166 18.3848 11.6972L21.3534 14.1882L20.7107 14.9542L17.67 12.4028C17.0389 12.9742 16.3145 13.4993 15.493 13.91L17.4011 17.2149L16.5351 17.7149L14.5671 14.3062C13.9197 14.538 13.2206 14.6966 12.4681 14.756V18H11.4681V14.7754Z" /></svg><svg class="faq-eye-open" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 5c5.04 0 7.86 4.42 8.84 6.32a1.5 1.5 0 0 1 0 1.36C19.86 14.58 17.04 19 12 19s-7.86-4.42-8.84-6.32a1.5 1.5 0 0 1 0-1.36C4.14 9.42 6.96 5 12 5Zm0 1c-4.49 0-7.05 4.04-7.95 5.78a.49.49 0 0 0 0 .44C4.95 13.96 7.51 18 12 18s7.05-4.04 7.95-5.78a.49.49 0 0 0 0-.44C19.05 10.04 16.49 6 12 6Zm0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Zm0 1a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" /></svg></summary>
+        <div class="faq-answer" id={`faq-answer-${index}`}>{item.answer}</div>
+      </details>)}
+    </div>
+    <div class="faq-more"><p>Have more questions?</p><svg viewBox="0 0 30 14" aria-hidden="true"><path d="m1 1 14 12L29 1" /></svg><a class="home-outline-button" href="https://calendar.app.google/duExFdDeh93AWB2A7" target="_blank" rel="noopener noreferrer">BOOK A FREE CALL!</a></div>
+  </div>
+</section>

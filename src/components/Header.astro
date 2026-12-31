@@ -1,0 +1,75 @@
+---
+interface Props { activePage?: 'home' | 'freebie'; }
+const { activePage = 'freebie' } = Astro.props;
+const links = ['ABOUT', 'SERVICES', 'PRICES', 'TESTIMONIALS', 'FAQ', 'CONTACT'];
+---
+
+<a class="skip-link" href="#main-content">Skip to Main Content</a>
+<header class="site-header shell">
+  <a class="header-logo" href="/" aria-label="Quality Support for Teachers home">
+    <picture><source media="(max-width: 767px)" srcset="/assets/logo-header-mobile.avif" /><img src="/assets/logo-header-desktop.avif" alt="Quality Support for Teachers" width="137" height="159" fetchpriority="high" /></picture>
+  </a>
+
+  <a class="call-button" href="https://calendar.app.google/duExFdDeh93AWB2A7" target="_blank" rel="noopener noreferrer">BOOK A FREE CALL</a>
+
+  <div class="social-links">
+    <a href="https://www.instagram.com/adminwithsusan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/instagram.avif" alt="" width="24" height="24" /></a>
+    <a href="https://www.linkedin.com/in/susanquarm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="/assets/linkedin.avif" alt="" width="24" height="24" /></a>
+  </div>
+
+  <details class="language-picker">
+    <summary><img class="flag" src="/assets/flag-gb.png" alt="" width="22" height="22" /><span>EN</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></summary>
+    <ul>
+      <li><a href="/freebie/" aria-current="page"><span aria-hidden="true">🇬🇧</span> EN</a></li>
+      <li><a href="https://www.qsforteachers.com/es/freebie"><span aria-hidden="true">🇪🇸</span> ES</a></li>
+    </ul>
+  </details>
+
+  <nav class="desktop-nav" aria-label="Main navigation">
+    {links.map((label) => <a href={`${activePage === 'home' ? '' : '/'}#${label.toLowerCase()}`}>{label}</a>)}
+    <a class:list={{ active: activePage === 'freebie' }} href="/freebie/" aria-current={activePage === 'freebie' ? 'page' : undefined}>FREEBIE</a>
+  </nav>
+
+  <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<dialog id="mobile-menu" class="mobile-menu" aria-label="Navigation menu">
+  <button class="menu-close" type="button" aria-label="Close navigation menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 3 18 18M21 3 3 21" /></svg></button>
+  <details class="language-picker">
+    <summary><img class="flag" src="/assets/flag-gb.png" alt="" width="22" height="22" /><span>EN</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></summary>
+    <ul>
+      <li><a href="/freebie/" aria-current="page"><span aria-hidden="true">🇬🇧</span> EN</a></li>
+      <li><a href="https://www.qsforteachers.com/es/freebie"><span aria-hidden="true">🇪🇸</span> ES</a></li>
+    </ul>
+  </details>
+  <nav aria-label="Mobile navigation">
+    {links.map((label) => <a href={`${activePage === 'home' ? '' : '/'}#${label.toLowerCase()}`}>{label}</a>)}
+    <a class:list={{ active: activePage === 'freebie' }} href="/freebie/" aria-current={activePage === 'freebie' ? 'page' : undefined}>FREEBIE</a>
+  </nav>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-menu');
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const close = document.querySelector<HTMLButtonElement>('.menu-close');
+
+  toggle?.addEventListener('click', () => {
+    menu?.showModal();
+    toggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
+  });
+  close?.addEventListener('click', () => menu?.close());
+  menu?.addEventListener('close', () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    toggle?.focus({ preventScroll: true });
+  });
+  menu?.addEventListener('click', (event) => {
+    if (event.target === menu) menu.close();
+  });
+  menu?.querySelectorAll('nav a').forEach((link) => {
+    link.addEventListener('click', () => menu?.close());
+  });
+</script>

@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import CookieBanner from './CookieBanner.astro';
+import '../styles/freebie.css';
+
+const discoveries = [
+  'Which of three teacher types you are and what that reveals about why growth feels so hard right now.',
+  "The real reason your to-do list never gets shorter (it's not what you think).",
+  'What’s draining your time and energy outside of teaching.',
+  "Why working harder won't fix this\u00a0 and what actually will.",
+  'A clear next step based on exactly where you are.',
+];
+
+const audience = [
+  "You're a solo language teacher who went independent and somewhere along the way a business appeared that nobody asked if you wanted to run.",
+  "You want more students or income streams but genuinely can't see where the space would come from.",
+  "You're brilliant at teaching but the rest of it drains you in a way that lessons never do.",
+  "You've started to wonder whether all this is actually worth it.",
+  "You're tired of doing everything alone.",
+];
+
+const types = [
+  {
+    name: 'The Reluctant CEO',
+    quote: '"I didn\'t sign up for this"',
+    description: 'Experienced and talented but quietly dreading the business side of everything. The admin gets done, eventually, but it costs you more than it should.',
+    className: 'reluctant',
+  },
+  {
+    name: 'The Firefighter',
+    quote: '"If I stop, everything falls apart"',
+    description: "Always on, never fully off. Doing everything and spreading yourself too thin to do any of it really well and you're starting to feel it.",
+    className: 'firefighter',
+  },
+  {
+    name: 'The Almost-There',
+    quote: '"Everything works... until I try to grow"',
+    description: "You've built something solid. But every time you try to scale, the wheels start coming off. It's not a systems problem. It's a support problem.",
+    className: 'almost',
+  },
+];
+---
+
+<BaseLayout landing>
+  <Header />
+  <main id="main-content" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">FREE QUIZ FOR SOLO LANGUAGE TEACHERS</p>
+      <h1 id="hero-title">Which kind of<br /><em>teacherpreneur</em><br />are you?</h1>
+      <p class="hero-subtitle">You didn't start your teaching business to drown in admin.<br />Find out what's getting in the way and what to do next.</p>
+      <a class="quiz-button" href="/quiz/">Take quiz <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="discover" aria-labelledby="discover-title">
+      <h2 id="discover-title" class="section-title">What you'll discover</h2>
+      <div class="list-box"><ul>{discoveries.map((text) => <li>{text}</li>)}</ul></div>
+    </section>
+
+    <section class="audience" aria-labelledby="audience-title">
+      <h2 id="audience-title" class="section-title">This is for you if...</h2>
+      <div class="list-box"><ul>{audience.map((text) => <li>{text}</li>)}</ul></div>
+    </section>
+
+    <section class="teacher-types" aria-labelledby="types-title">
+      <h2 id="types-title" class="section-title"><span>Meet the three types</span></h2>
+      <div class="types-list">
+        {types.map((type) => (
+          <article class:list={['type-card', type.className]}>
+            <span class="type-dot" aria-hidden="true">·</span>
+            <h3><span>{type.name}</span><em>{type.quote}</em></h3>
+            <p>{type.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="bio-wrap" aria-label="Meet Susan">
+      <div class="susan-card">
+        <img src="/assets/susan.jpeg" alt="Susan, virtual admin assistant for language teachers" width="90" height="90" loading="lazy" />
+        <div class="bio-copy">
+          <p><strong>Hi, I'm Susan</strong>, a virtual admin assistant for independent language teachers and academy owners.<br />I made this quiz because I kept seeing the same patterns: brilliant teachers burning out not because of lessons, but because of everything else.</p>
+          <p>This is the first step to changing that.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-wrap" aria-labelledby="cta-title">
+      <div class="cta">
+        <h2 id="cta-title">Takes less than 5 minutes.</h2>
+        <p>No fluff, no generic advice, just a clear picture of where you are and what could change.</p>
+        <a class="access-button" href="/quiz/">Get free access <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <button class="back-to-top" type="button" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="m10 24 10-10 10 10" /></svg></button>
+  <CookieBanner />
+  <script>
+    const backToTop = document.querySelector<HTMLButtonElement>('.back-to-top');
+    const updateScrollButton = () => backToTop?.classList.toggle('visible', window.scrollY > 200);
+    window.addEventListener('scroll', updateScrollButton, { passive: true });
+    backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    updateScrollButton();
+  </script>
+</BaseLayout>
